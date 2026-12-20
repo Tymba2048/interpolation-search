@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <cmath>
-#include <cstdint>
 #include <fstream>
 #include <iomanip>
 #include <random>
@@ -12,8 +11,7 @@ long long uniform_random(vector<int>& arr, mt19937& gen, int min_val = 0, int ma
     long long sort_cmp = 0;
     uniform_int_distribution<int> val(min_val, max_val);
     for (auto& x : arr) x = val(gen);
-    sort(arr.begin(), arr.end(),
-         [&sort_cmp](int x, int y) { ++sort_cmp; return x < y; });
+    sort(arr.begin(), arr.end(), [&sort_cmp](int x, int y) { ++sort_cmp; return x < y; });
     return sort_cmp;
 }
 
@@ -21,8 +19,7 @@ long long exp_random(vector<int>& arr, mt19937& gen, double min_pow = 1, double 
     long long sort_cmp = 0;
     uniform_real_distribution<double> pw(min_pow, max_pow);
     for (auto& x : arr) x = static_cast<int>(pow(base, pw(gen)));
-    sort(arr.begin(), arr.end(),
-         [&sort_cmp](int x, int y) { ++sort_cmp; return x < y; });
+    sort(arr.begin(), arr.end(), [&sort_cmp](int x, int y) { ++sort_cmp; return x < y; });
     return sort_cmp;
 }
 
